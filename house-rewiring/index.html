@@ -39,18 +39,9 @@
       "phone_conversion_number": "(704) 609-0965"
     });
 
-    // Google Ads: "Book online" conversion, fired when a Housecall Pro button is clicked.
-    // Paste the conversion label from Google Ads (Goals > Conversions > the booking
-    // action > Tag setup), e.g. "AbCdEfGhIjKlMnOp". Empty = nothing is sent.
-    var ADS_BOOKING_LABEL = "sit7CImdl8UcEPCp14ND";
-    function adsBookingConversion() {
-      if (ADS_BOOKING_LABEL && typeof gtag === "function") {
-        gtag("event", "conversion", {
-          send_to: "AW-17992897776/" + ADS_BOOKING_LABEL,
-          transport_type: "beacon"
-        });
-      }
-    }
+    // The Google Ads booking conversion is NOT sent here on click. It is sent on
+    // /booking-confirmed/, the page Housecall Pro redirects to after a booking
+    // request is actually submitted (HCP: Settings > Booking > Online Booking > Booking redirect).
   </script>
   <!-- Housecall Pro online booking -->
   <script async src="https://online-booking.housecallpro.com/script.js?token=3bcc7813550e48a2b8075abcfa8fb0d7&orgName=Cooper-Electrical"></script>
@@ -531,7 +522,6 @@
         if (typeof gtag === 'function') {
           gtag('event', 'booking_click', { page: 'house-rewiring' });
         }
-        adsBookingConversion();
         if (window.HCPWidget && typeof window.HCPWidget.openModal === 'function') {
           e.preventDefault();
           window.HCPWidget.openModal();
