@@ -1,0 +1,87 @@
+/* Shared styles for the service pages (knob and tube, fuse box, EV charger).
+   Copied from the page styles in house-rewiring/index.html so that page stays untouched. */
+.rw-hero{min-height:auto}
+.rw-hero .hero__content{padding:48px 0 56px}
+.rw-kicker{display:inline-block;margin:0 0 12px;padding:6px 10px;border-radius:999px;background:rgba(198,40,40,.18);border:1px solid rgba(198,40,40,.45);font-weight:800;font-size:13px;letter-spacing:.3px}
+.rw-hero h1{font-size:46px}
+.rw-hero .hero__sub{font-size:17px;max-width:600px}
+.rw-callbig{font-size:20px;padding:16px 22px;border-radius:12px}
+.rw-callbig .rw-num{margin-left:8px;white-space:nowrap}
+.rw-checks{display:flex;flex-wrap:wrap;gap:8px 18px;margin:18px 0 0;padding:0;list-style:none;color:rgba(255,255,255,.90);font-weight:700;font-size:14px}
+.rw-checks li:before{content:"✔ ";color:#ff6b6b}
+
+.rw-section{padding:50px 0}
+.rw-light{background:#f7f7fb;color:#101114}
+.rw-white{background:#ffffff;color:#121217}
+.rw-dark{background:var(--bg)}
+.rw-section h2{margin:0 0 10px;font-size:34px;line-height:1.1;letter-spacing:-.6px}
+.rw-lead{margin:0 0 22px;max-width:720px;font-weight:600;line-height:1.45}
+.rw-light .rw-lead,.rw-white .rw-lead{color:#3c3f48}
+.rw-dark .rw-lead{color:rgba(255,255,255,.80)}
+
+.rw-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.rw-card{background:#fff;border:1px solid rgba(16,17,20,.10);border-radius:16px;padding:16px;box-shadow:0 10px 24px rgba(0,0,0,.06)}
+.rw-card h3{margin:0 0 6px;font-size:17px}
+.rw-card p{margin:0;color:#404452;font-weight:600;font-size:14px;line-height:1.4}
+.rw-dark .rw-card{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12);box-shadow:0 18px 44px rgba(0,0,0,.30)}
+.rw-dark .rw-card p{color:rgba(255,255,255,.78)}
+
+.rw-steps{counter-reset:step;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:0;padding:0;list-style:none}
+.rw-steps li{counter-increment:step;position:relative;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:44px 14px 14px;font-weight:650;font-size:14px;line-height:1.4;color:rgba(255,255,255,.82)}
+.rw-steps li:before{content:counter(step);position:absolute;top:12px;left:14px;width:24px;height:24px;border-radius:999px;display:grid;place-items:center;background:var(--accent);color:#fff;font-weight:900;font-size:13px}
+.rw-steps strong{display:block;color:#fff;margin-bottom:4px;font-size:15px}
+
+.rw-split{display:grid;grid-template-columns:1.2fr 1fr;gap:26px;align-items:center}
+.rw-split img{border-radius:16px;border:1px solid rgba(0,0,0,.08);width:100%;height:auto}
+
+.rw-band{background:linear-gradient(135deg, rgba(198,40,40,.95), rgba(31,90,148,.92));padding:30px 0}
+.rw-band__inner{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.rw-band h2{margin:0;font-size:26px;line-height:1.15}
+.rw-band .btn{background:#fff;color:#121217;font-size:18px;padding:14px 20px}
+
+.rw-towns{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
+.rw-towns li{background:#fff;border:1px solid rgba(16,17,20,.12);border-radius:999px;padding:9px 13px;font-weight:800;font-size:14px;color:#22252d}
+
+.rw-faq details{background:#fff;border:1px solid rgba(16,17,20,.10);border-radius:14px;padding:14px 16px;margin:0 0 10px}
+.rw-faq summary{cursor:pointer;font-weight:800;font-size:16px;color:#121217;list-style-position:outside}
+.rw-faq details p{margin:10px 0 0;color:#3c3f48;font-weight:600;line-height:1.45}
+
+.rw-crumbs{font-size:13px;font-weight:700;color:rgba(255,255,255,.70);margin:0 0 14px}
+.rw-crumbs a{text-decoration:underline}
+
+/* Placeholder marker: something Cole needs to fill in or confirm */
+.ph{display:inline;background:#fff3cd;color:#7a5200;border:1px dashed #c79100;border-radius:6px;padding:1px 6px;font-weight:800;font-size:.9em}
+.rw-dark .ph,.hero .ph{background:rgba(255,214,102,.18);color:#ffd666;border-color:#ffd666}
+
+.rw-foot{background:#07070a;color:rgba(255,255,255,.70);padding:26px 0 96px;font-weight:600;font-size:14px;border-top:1px solid rgba(255,255,255,.08)}
+.rw-foot a{text-decoration:underline}
+
+@media (max-width:960px){
+  .rw-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rw-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rw-split{grid-template-columns:1fr}
+}
+@media (max-width:520px){
+  .rw-hero h1{font-size:32px}
+  .rw-hero .hero__content{padding:28px 0 36px}
+  .rw-grid,.rw-steps{grid-template-columns:1fr}
+  .rw-section{padding:38px 0}
+  .rw-section h2{font-size:27px}
+  .rw-callbig{width:100%}
+  .hero__cta .btn{width:100%}
+  /* keep a call button in the header on phones too */
+  .btn--call{display:inline-flex;padding:10px 12px;font-size:14px}
+  .btn--call .btn__lbl{display:none}
+  .brand__logo{width:36px;height:36px}
+}
+
+/* Photo slots: Cole's real job photos go here */
+.sv-photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.sv-photo{aspect-ratio:4/3;border:2px dashed #c79100;border-radius:16px;background:#fff8e1;display:grid;place-items:center;text-align:center;padding:14px;color:#7a5200;font-weight:800;font-size:14px;line-height:1.35}
+.sv-photo img{width:100%;height:100%;object-fit:cover;border-radius:14px}
+.sv-related{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
+.sv-related a{display:inline-block;background:#fff;border:1px solid rgba(16,17,20,.12);border-radius:999px;padding:9px 13px;font-weight:800;font-size:14px;color:#22252d}
+.sv-related a:hover{border-color:var(--accent)}
+.rw-dark .checklist li,.rw-dark .checklist{color:rgba(255,255,255,.85)}
+@media (max-width:960px){.sv-photos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.sv-photos{grid-template-columns:1fr}}
