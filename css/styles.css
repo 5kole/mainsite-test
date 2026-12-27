@@ -222,3 +222,16 @@ input:focus,select:focus,textarea:focus{border-color:rgba(198,40,40,.55)}
 
 .form__row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
 @media (max-width:720px){.form__row{grid-template-columns:1fr;}}
+
+/* Site navigation bar (not on the Google Ads landing page /house-rewiring/ or /booking-confirmed/) */
+.sitenav{border-top:1px solid rgba(255,255,255,.08)}
+.sitenav__inner{display:flex;align-items:center;gap:6px;padding:7px 0;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.sitenav__inner::-webkit-scrollbar{display:none}
+.sitenav a{flex:0 0 auto;padding:7px 12px;border-radius:999px;font-weight:800;font-size:14px;color:rgba(255,255,255,.86);white-space:nowrap}
+.sitenav a:hover,.sitenav a[aria-current="page"]{background:rgba(255,255,255,.12);color:#fff}
+.sitenav a.sitenav__call{margin-left:auto;background:var(--accent);color:#fff}
+#areas{scroll-margin-top:130px}
+@media (max-width:520px){
+  .sitenav a{padding:6px 10px;font-size:13px}
+  .sitenav a.sitenav__call{margin-left:0}
+}
