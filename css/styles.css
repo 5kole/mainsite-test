@@ -223,15 +223,27 @@ input:focus,select:focus,textarea:focus{border-color:rgba(198,40,40,.55)}
 .form__row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
 @media (max-width:720px){.form__row{grid-template-columns:1fr;}}
 
-/* Site navigation bar (not on the Google Ads landing page /house-rewiring/ or /booking-confirmed/) */
-.sitenav{border-top:1px solid rgba(255,255,255,.08)}
-.sitenav__inner{display:flex;align-items:center;gap:6px;padding:7px 0;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-.sitenav__inner::-webkit-scrollbar{display:none}
-.sitenav a{flex:0 0 auto;padding:7px 12px;border-radius:999px;font-weight:800;font-size:14px;color:rgba(255,255,255,.86);white-space:nowrap}
-.sitenav a:hover,.sitenav a[aria-current="page"]{background:rgba(255,255,255,.12);color:#fff}
-.sitenav a.sitenav__call{margin-left:auto;background:var(--accent);color:#fff}
-#areas{scroll-margin-top:130px}
+/* Site menu: three-line button that drops the links down (not on the Google Ads landing page /house-rewiring/ or /booking-confirmed/) */
+.topbar__actions{display:flex;align-items:center;gap:8px}
+.navcall{display:inline-flex;align-items:center;padding:10px 14px;border-radius:12px;background:var(--accent);color:#fff;font-weight:800;font-size:15px;white-space:nowrap}
+.navtoggle{display:inline-grid;place-items:center;width:44px;height:44px;padding:0;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.35);cursor:pointer}
+.navtoggle__bars,.navtoggle__bars::before,.navtoggle__bars::after{display:block;width:22px;height:2px;border-radius:2px;background:#fff;transition:transform .15s ease,opacity .15s ease}
+.navtoggle__bars{position:relative}
+.navtoggle__bars::before,.navtoggle__bars::after{content:"";position:absolute;left:0}
+.navtoggle__bars::before{top:-7px}
+.navtoggle__bars::after{top:7px}
+.navtoggle[aria-expanded="true"] .navtoggle__bars{background:transparent}
+.navtoggle[aria-expanded="true"] .navtoggle__bars::before{transform:translateY(7px) rotate(45deg)}
+.navtoggle[aria-expanded="true"] .navtoggle__bars::after{transform:translateY(-7px) rotate(-45deg)}
+.navtoggle:focus-visible,.navcall:focus-visible,.sitenav a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.sitenav{border-top:1px solid rgba(255,255,255,.08);background:rgba(5,5,7,.96)}
+.sitenav[hidden]{display:none}
+.sitenav__inner{display:flex;flex-direction:column;padding:4px 0 10px}
+.sitenav a{padding:13px 4px;border-bottom:1px solid rgba(255,255,255,.08);font-weight:800;font-size:16px;color:rgba(255,255,255,.9)}
+.sitenav a:last-child{border-bottom:0}
+.sitenav a:hover,.sitenav a[aria-current="page"]{color:#fff;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px}
+#areas{scroll-margin-top:90px}
 @media (max-width:520px){
-  .sitenav a{padding:6px 10px;font-size:13px}
-  .sitenav a.sitenav__call{margin-left:0}
+  .navcall{padding:10px 12px}
+  .navcall__num{display:none}
 }

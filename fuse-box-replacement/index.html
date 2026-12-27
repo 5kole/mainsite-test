@@ -242,11 +242,14 @@
         </div>
       </a>
 
-      <a class="btn btn--call" href="tel:7046090965" data-call="header">
-        <span class="btn__lbl">Call Now:</span><span class="btn__emph">(704) 609-0965</span>
-      </a>
+      <div class="topbar__actions">
+        <a class="navcall" href="tel:7046090965" data-call="header">Call<span class="navcall__num"> (704) 609-0965</span></a>
+        <button class="navtoggle" type="button" aria-expanded="false" aria-controls="sitemenu" aria-label="Open menu">
+          <span class="navtoggle__bars" aria-hidden="true"></span>
+        </button>
+      </div>
     </div>
-      <nav class="sitenav" aria-label="Main">
+    <nav class="sitenav" id="sitemenu" aria-label="Main" hidden>
       <div class="container sitenav__inner">
         <a href="../">Home</a>
         <a href="../house-rewiring/">Rewire</a>
@@ -254,9 +257,24 @@
         <a href="../fuse-box-replacement/" aria-current="page">Fuse box</a>
         <a href="../ev-charger-installation/">EV charger</a>
         <a href="../#areas">Areas we serve</a>
-        <a class="sitenav__call" href="tel:7046090965" data-call="nav">Call (704) 609-0965</a>
       </div>
     </nav>
+    <script>
+      (function () {
+        var b = document.querySelector('.navtoggle'), m = document.getElementById('sitemenu');
+        if (!b || !m) return;
+        function set(open) {
+          b.setAttribute('aria-expanded', open ? 'true' : 'false');
+          b.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+          m.hidden = !open;
+        }
+        b.addEventListener('click', function () { set(b.getAttribute('aria-expanded') !== 'true'); });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && b.getAttribute('aria-expanded') === 'true') { set(false); b.focus(); }
+        });
+        m.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+      })();
+    </script>
   </header>
 
   <main>
