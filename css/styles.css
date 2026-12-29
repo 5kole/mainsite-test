@@ -247,3 +247,7 @@ input:focus,select:focus,textarea:focus{border-color:rgba(198,40,40,.55)}
   .navcall{padding:10px 12px}
   .navcall__num{display:none}
 }
+
+/* Home page footer (matches the service pages' footer) */
+.sitefoot{background:#07070a;color:rgba(255,255,255,.70);padding:26px 0 96px;font-weight:600;font-size:14px;line-height:1.6;border-top:1px solid rgba(255,255,255,.08)}
+.sitefoot a{text-decoration:underline}
