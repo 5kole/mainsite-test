@@ -83,13 +83,3 @@
 @media (max-width:960px){.sv-photos{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:520px){.sv-photos{grid-template-columns:1fr}}
 
-/* Quick quote form (investors page): sends the details by text to (704) 609-0965 */
-.qform{max-width:720px;background:#fff;border:1px solid rgba(16,17,20,.10);border-radius:16px;padding:18px;box-shadow:0 10px 24px rgba(0,0,0,.06)}
-.qform label{display:block;margin:0 0 12px;font-weight:800;font-size:14px;color:#22252d}
-.qform input,.qform select,.qform textarea{display:block;width:100%;margin-top:6px;padding:11px 12px;border:1px solid rgba(16,17,20,.22);border-radius:10px;font:inherit;font-weight:600;color:#121217;background:#fff}
-.qform input:focus,.qform select:focus,.qform textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
-.qform__row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.qform__error{margin:0 0 12px;color:#b00020;font-weight:800}
-.qform .form__fineprint{margin:10px 0 0;color:#5a5e6a;font-weight:600}
-.qform .form__fineprint a{text-decoration:underline}
-@media (max-width:520px){.qform__row{grid-template-columns:1fr}}

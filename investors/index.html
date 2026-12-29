@@ -242,7 +242,7 @@
         <a class="btn btn--primary rw-callbig" href="tel:7046090965" data-call="hero">
           Call for a Free Quote <span class="rw-num">(704) 609-0965</span>
         </a>
-        <a class="btn btn--ghost" href="#quick-quote">Send the Job Details</a>
+        <a class="btn btn--ghost hcp-book" href="https://book.housecallpro.com/book/Cooper-Electrical/3bcc7813550e48a2b8075abcfa8fb0d7?v2=true">Book a Free Quote Online</a>
       </div>
       <ul class="rw-checks">
         <li>Rewires in about 3 days</li>
@@ -288,35 +288,20 @@
     </div>
   </section>
 
-  <section class="rw-section rw-light" id="quick-quote">
-    <div class="container">
-      <h2>Quick <span class="accent">quote</span></h2>
-      <p class="rw-lead">Fill this in and tap Send. Your texting app opens with the details filled in, so you can add photos of the panel and wiring before you send it.</p>
-      <form class="qform" id="qform" novalidate>
-        <div class="qform__row">
-          <label>Your name<input name="name" type="text" autocomplete="name" required></label>
-          <label>Phone<input name="phone" type="tel" autocomplete="tel" required></label>
+  <section class="quote" id="quick-quote">
+    <div class="container quote__grid">
+      <div>
+        <h2>Get a Free Quote</h2>
+        <p>Pick a time and we’ll come look at the house. Tell us the address, about how many square feet, and your closing or move-in date when you book.</p>
+        <div class="quote__note">
+          Faster to talk? Call now: <a href="tel:7046090965" data-call="form">(704) 609-0965</a>
         </div>
-        <label>Property address<input name="address" type="text" autocomplete="street-address" required></label>
-        <div class="qform__row">
-          <label>About how many sq ft?<input name="sqft" type="number" inputmode="numeric" min="0" placeholder="1500"></label>
-          <label>What does it need?
-            <select name="job">
-              <option>Whole-house rewire</option>
-              <option>Knob-and-tube replacement</option>
-              <option>Fuse box replacement</option>
-              <option>EV charger</option>
-              <option>Not sure yet</option>
-            </select>
-          </label>
-        </div>
-        <label>Need it done by (optional)<input name="date" type="date"></label>
-        <label>Anything else we should know?<textarea name="notes" rows="3" placeholder="Vacant house, closing date, attic or crawlspace access"></textarea></label>
-        <p class="qform__error" id="qform-error" hidden>Please fill in your name, phone and the address.</p>
-        <p class="qform__error" id="qform-desktop" hidden>Sending by text works from a phone. On a computer, call <a href="tel:7046090965" data-call="qform">(704) 609-0965</a> or <a class="hcp-book" href="https://book.housecallpro.com/book/Cooper-Electrical/3bcc7813550e48a2b8075abcfa8fb0d7?v2=true">book online</a>.</p>
-        <button class="btn btn--primary btn--full" type="submit">Send by Text</button>
-        <p class="form__fineprint">On a computer? Call <a href="tel:7046090965" data-call="qform">(704) 609-0965</a> or <a class="hcp-book" href="https://book.housecallpro.com/book/Cooper-Electrical/3bcc7813550e48a2b8075abcfa8fb0d7?v2=true">book online</a>.</p>
-      </form>
+      </div>
+      <div class="form">
+        <p>Pick a time for a visit. Your request goes straight into our scheduling system.</p>
+        <a class="btn btn--primary btn--full hcp-book" href="https://book.housecallpro.com/book/Cooper-Electrical/3bcc7813550e48a2b8075abcfa8fb0d7?v2=true">Book a Free Quote</a>
+        <p class="form__fineprint">Online booking by Housecall Pro.</p>
+      </div>
     </div>
   </section>
 
@@ -361,28 +346,6 @@
       </ul>
     </div>
   </section>
-  <script>
-    (function () {
-      var f = document.getElementById('qform'), err = document.getElementById('qform-error');
-      if (!f) return;
-      f.addEventListener('submit', function (e) {
-        e.preventDefault();
-        var v = function (n) { return (f.elements[n].value || '').trim(); };
-        if (!v('name') || !v('phone') || !v('address')) { err.hidden = false; return; }
-        err.hidden = true;
-        var ua = navigator.userAgent || '';
-        var phone = /Android|iPhone|iPad|iPod|Mobile/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
-        if (!phone) { document.getElementById('qform-desktop').hidden = false; return; }
-        var lines = ['Quote request from the website', 'Name: ' + v('name'), 'Phone: ' + v('phone'),
-          'Address: ' + v('address'), 'Job: ' + v('job')];
-        if (v('sqft')) lines.push('Sq ft: ' + v('sqft'));
-        if (v('date')) lines.push('Needed by: ' + v('date'));
-        if (v('notes')) lines.push('Notes: ' + v('notes'));
-        if (typeof gtag === 'function') gtag('event', 'quote_form_text', { page: 'investors', job: v('job') });
-        window.location.href = 'sms:+17046090965?&body=' + encodeURIComponent(lines.join('\n'));
-      });
-    })();
-  </script>
   </main>
 
   <footer class="rw-foot">

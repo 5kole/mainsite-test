@@ -16,8 +16,8 @@ himself; nothing in this repo goes live on its own.
   `/fuse-box-replacement-cost/`, `/ev-charger-installation-cost/`
 - Town pages: `/concord-electrician/`, `/harrisburg-electrician/`,
   `/kannapolis-electrician/`, `/charlotte-electrician/`
-- `/investors/` for landlords, flippers and investors, with the quick
-  quote form (opens a text to (704) 609-0965 on phones)
+- `/investors/` for landlords, flippers and investors; its quote button
+  opens the Housecall Pro booking like the rest of the site
 - `/booking-confirmed/` the page Housecall Pro sends people to after an
   online booking; Google Ads counts the booking there (not indexed)
 
