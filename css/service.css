@@ -49,9 +49,6 @@
 .rw-crumbs{font-size:13px;font-weight:700;color:rgba(255,255,255,.70);margin:0 0 14px}
 .rw-crumbs a{text-decoration:underline}
 
-/* Placeholder marker: something Cole needs to fill in or confirm */
-.ph{display:inline;background:#fff3cd;color:#7a5200;border:1px dashed #c79100;border-radius:6px;padding:1px 6px;font-weight:800;font-size:.9em}
-.rw-dark .ph,.hero .ph{background:rgba(255,214,102,.18);color:#ffd666;border-color:#ffd666}
 
 .rw-foot{background:#07070a;color:rgba(255,255,255,.70);padding:26px 0 96px;font-weight:600;font-size:14px;border-top:1px solid rgba(255,255,255,.08)}
 .rw-foot a{text-decoration:underline}
